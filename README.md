@@ -207,4 +207,6 @@ For educational and research purposes. Cryptocurrency trading carries significan
 
 ## 📄 License
 
-MIT License
+© 2026 Nutthaphat Vichitasutanun. All Rights Reserved.
+
+This source code is provided for reference and portfolio purposes only. You may not copy, distribute, resell, or use this code commercially without explicit written permission from the author.
