@@ -1,0 +1,32 @@
+# Secrets — never commit
+.env
+state.json
+state_backup.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts
+build/
+dist/
+*.spec
+TradingBot.exe
+bot_gui.pyw
+
+# Logs
+*.log
+
+# Backup & R&D archive
+backup_*.zip
+_archive/
+sidewayregime/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

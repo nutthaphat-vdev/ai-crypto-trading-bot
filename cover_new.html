@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Consolas','Menlo','Courier New',monospace; }
+  body { width:1600px; height:520px; background:#0a0e14; overflow:hidden; }
+  .wrap { width:1600px; height:520px; padding:20px 28px; display:flex; flex-direction:column; }
+  .header { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #10d9a0; padding-bottom:12px; margin-bottom:16px; }
+  .title { color:#10d9a0; font-size:30px; font-weight:bold; letter-spacing:2px; }
+  .subtitle { color:#8b949e; font-size:15px; margin-left:14px; }
+  .gh { color:#3b4452; font-size:13px; }
+  .cols { display:flex; gap:22px; flex:1; }
+  .col { flex:1; }
+  .col-title { color:#e6edf3; font-size:18px; font-weight:bold; letter-spacing:1px; margin-bottom:4px; }
+  .col-sub { color:#5d6773; font-size:12px; margin-bottom:12px; }
+  .metric { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid #1c2230; padding:9px 0; }
+  .metric .label { color:#8b949e; font-size:14px; }
+  .metric .value { font-size:24px; font-weight:bold; }
+  .green { color:#10d9a0; }
+  .blue { color:#3fa9f5; }
+  .orange { color:#f0883e; }
+  .pipeline-step { border:1px solid; border-radius:4px; padding:8px 12px; margin-bottom:10px; }
+  .pipeline-step .name { font-size:14px; font-weight:bold; }
+  .pipeline-step .desc { font-size:11px; color:#5d6773; margin-top:2px; }
+  .step1 { border-color:#5d6773; color:#8b949e; }
+  .step2 { border-color:#3fa9f5; color:#3fa9f5; }
+  .step3 { border-color:#10d9a0; color:#10d9a0; }
+  .step4 { border-color:#f0883e; color:#f0883e; }
+  .risk-title { color:#e6edf3; font-size:15px; font-weight:bold; margin:16px 0 8px; letter-spacing:1px; }
+  .risk-item { font-size:12.5px; color:#c9d1d9; margin-bottom:6px; padding-left:14px; position:relative; }
+  .risk-item::before { content:"▶"; position:absolute; left:0; color:#f0883e; font-size:10px; top:2px; }
+  .risk-item .sub { display:block; color:#5d6773; font-size:10.5px; padding-left:0; }
+  .yearly-row { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid #1c2230; padding:11px 0; }
+  .year { color:#e6edf3; font-size:20px; font-weight:bold; }
+  .roi { font-size:22px; font-weight:bold; }
+  .footer { color:#3b4452; font-size:12px; border-top:1px solid #1c2230; padding-top:10px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div><span class="title">AI CRYPTO TRADING BOT</span><span class="subtitle">Live on Binance | Python + Claude (Haiku + Sonnet)</span></div>
+    <div class="gh">github.com/nutthaphat-vdev</div>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">6-YEAR BACKTEST RESULTS</div>
+      <div class="col-sub">2020&ndash;2025 &middot; 4H candle &middot; 6 pairs &middot; fee+slippage 0.1%</div>
+      <div class="metric"><span class="label">Total ROI</span><span class="value green">+166.27%</span></div>
+      <div class="metric"><span class="label">XIRR (annualized)</span><span class="value blue">+30.47%/yr</span></div>
+      <div class="metric"><span class="label">Max Drawdown</span><span class="value orange">-14.6%</span></div>
+      <div class="metric"><span class="label">Total Trades</span><span class="value blue">684</span></div>
+      <div class="metric"><span class="label">Win Rate</span><span class="value green">47.4%</span></div>
+      <div class="metric"><span class="label">API Cost / Month</span><span class="value green">$4.24</span></div>
+      <div class="metric"><span class="label">Capital $60k &rarr;</span><span class="value green">$159,762</span></div>
+    </div>
+    <div class="col">
+      <div class="col-title">AI PIPELINE</div>
+      <div class="col-sub">Two-stage decision per scan</div>
+      <div class="pipeline-step step1"><div class="name">SIGNAL SCANNER</div><div class="desc">10 indicators scored, MA200 weighted</div></div>
+      <div class="pipeline-step step2"><div class="name">HAIKU PRE-FILTER</div><div class="desc">News + regime &mdash; skips Sonnet ~45%</div></div>
+      <div class="pipeline-step step3"><div class="name">SONNET DECISION</div><div class="desc">BUY / HOLD + confidence</div></div>
+      <div class="pipeline-step step4"><div class="name">EXECUTE TRADE</div><div class="desc">Binance API, limit order -0.1%</div></div>
+      <div class="risk-title">RISK MANAGEMENT</div>
+      <div class="risk-item">Portfolio Stop Loss <span class="sub">15% drawdown &rarr; halt</span></div>
+      <div class="risk-item">Daily Loss Guard <span class="sub">5% daily loss &rarr; no new trades</span></div>
+      <div class="risk-item">Regime-Aware ATR TP/SL <span class="sub">BULL / HIGH_VOL / BEAR / SIDEWAYS</span></div>
+      <div class="risk-item">BTC Regime Gate <span class="sub">pause entries when BTC turns bearish</span></div>
+      <div class="risk-item">Time-Based Exit <span class="sub">force-close positions held 35+ bars</span></div>
+      <div class="risk-item">Lesson Engine <span class="sub">learns from every losing trade</span></div>
+    </div>
+    <div class="col">
+      <div class="col-title">YEARLY ROI%</div>
+      <div class="col-sub">DCA $10k/year &middot; bull_highvol regime overlay</div>
+      <div class="yearly-row"><span class="year">2020</span><span class="roi green">+6.44%</span></div>
+      <div class="yearly-row"><span class="year">2021</span><span class="roi green">+238.66%</span></div>
+      <div class="yearly-row"><span class="year">2022</span><span class="roi green">+15.93%</span></div>
+      <div class="yearly-row"><span class="year">2023</span><span class="roi green">+16.50%</span></div>
+      <div class="yearly-row"><span class="year">2024</span><span class="roi green">+52.66%</span></div>
+      <div class="yearly-row"><span class="year">2025</span><span class="roi green">+8.12%</span></div>
+    </div>
+  </div>
+  <div class="footer">Built solo by Nutthaphat Vichitasutanun &middot; Python &middot; FastAPI &middot; asyncio &middot; Anthropic API &middot; Binance API &middot; backtest8 pinned window (2020-01-01 &rarr; 2025-12-30)</div>
+</div>
+</body>
+</html>
